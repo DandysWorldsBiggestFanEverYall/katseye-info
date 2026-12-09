@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KATSEYE FANVERSE</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ffc6ec,#d5c5ff);
+    color:white;
+    text-align:center;
+}
+
+header{
+    padding:40px;
+}
+
+h1{
+    font-size:60px;
+}
+
+.subtitle{
+    font-size:20px;
+    margin-top:10px;
+}
+
+.container{
+    width:90%;
+    max-width:900px;
+    margin:auto;
+}
+
+.card{
+    background:rgba(255,255,255,0.2);
+    backdrop-filter:blur(8px);
+    border-radius:25px;
+    padding:25px;
+    margin:20px 0;
+}
+
+button{
+    padding:15px 25px;
+    margin:10px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#af5cff;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:16px;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+.member-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:15px;
+    margin-top:20px;
+}
+
+.member{
+    background:rgba(255,255,255,0.15);
+    padding:15px;
+    border-radius:20px;
+}
+
+#result,
+#songResult,
+#biasResult{
+    margin-top:20px;
+    font-size:24px;
+    font-weight:bold;
+}
+
+footer{
+    margin-top:40px;
+    padding:20px;
+    background:rgba(255,255,255,0.15);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌟 KATSEYE FANVERSE 🌟</h1>
+    <p class="subtitle">A fan-made website for EYEKONS 💜</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+    <h2>🎲 Random Member Generator</h2>
+
+    <button onclick="pickMember()">
+        Pick A Member
+    </button>
+
+    <div id="result"></div>
+</div>
+
+<div class="card">
+    <h2>🎵 Random Song Picker</h2>
+
+    <button onclick="pickSong()">
+        Pick A Song
+    </button>
+
+    <div id="songResult"></div>
+</div>
+
+<div class="card">
+    <h2>❤️ Choose Your Bias</h2>
+
+    <button onclick="bias('Sophia 💜')">Sophia</button>
+    <button onclick="bias('Manon 💙')">Manon</button>
+    <button onclick="bias('Daniela ❤️')">Daniela</button>
+    <button onclick="bias('Lara 💚')">Lara</button>
+    <button onclick="bias('Megan 🩷')">Megan</button>
+    <button onclick="bias('Yoonchae 💛')">Yoonchae</button>
+
+    <div id="biasResult"></div>
+</div>
+
+<div class="card">
+    <h2>🌸 Members</h2>
+
+    <div class="member-grid">
+
+        <div class="member">
+            <h3>💜 Sophia</h3>
+        </div>
+
+        <div class="member">
+            <h3>💙 Manon</h3>
+        </div>
+
+        <div class="member">
+            <h3>❤️ Daniela</h3>
+        </div>
+
+        <div class="member">
+            <h3>💚 Lara</h3>
+        </div>
+
+        <div class="member">
+            <h3>🩷 Megan</h3>
+        </div>
+
+        <div class="member">
+            <h3>💛 Yoonchae</h3>
+        </div>
+
+    </div>
+</div>
+
+<div class="card">
+    <h2>🧠 Coming Soon!</h2>
+
+    <p>
+        • KATSEYE Trivia Quiz<br>
+        • Which Member Are You?<br>
+        • Photo Gallery<br>
+        • Song Rankings
+    </p>
+</div>
+
+</div>
+
+<footer>
+    Made with 💜 by an EYEKON
+</footer>
+
+<script>
+
+const members = [
+"💜 Sophia",
+"💙 Manon",
+"❤️ Daniela",
+"💚 Lara",
+"🩷 Megan",
+"💛 Yoonchae"
+];
+
+const songs = [
+"🎵 Touch",
+"🎵 Debut",
+"🎵 Gnarly",
+"🎵 UNLOVEU"
+];
+
+function pickMember(){
+    let member =
+        members[Math.floor(Math.random()*members.length)];
+
+    document.getElementById("result").innerHTML =
+        member;
+}
+
+function pickSong(){
+    let song =
+        songs[Math.floor(Math.random()*songs.length)];
+
+    document.getElementById("songResult").innerHTML =
+        song;
+}
+
+function bias(member){
+    document.getElementById("biasResult").innerHTML =
+        "Your bias is " + member + "!";
+}
+
+</script>
+
+</body>
+</html>
