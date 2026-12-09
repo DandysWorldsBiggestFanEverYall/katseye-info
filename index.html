@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,160 +7,299 @@
 <title>KATSEYE Fan Site</title>
 
 <style>
+* {
+    box-sizing: border-box;
+}
 
-body{
+body {
     font-family: Arial, sans-serif;
-    margin:0;
-    background:#f9f3ff;
-    color:#333;
-    transition:0.3s;
+    margin: 0;
+    background: #f9f3ff;
+    color: #333;
+    transition: 0.3s;
 }
 
-header{
-    background:#c9a5ff;
-    color:white;
-    text-align:center;
-    padding:60px 20px;
+header {
+    background: #c9a5ff;
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
 }
 
-header h1{
-    margin:0;
-    font-size:60px;
+header h1 {
+    margin: 0;
+    font-size: 60px;
 }
 
-header p{
-    margin-top:10px;
+header p {
+    margin-top: 10px;
 }
 
-main{
-    max-width:900px;
-    margin:auto;
-    padding:20px;
+nav {
+    background: #a77be8;
+    padding: 12px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
-.section{
-    background:white;
-    border-radius:20px;
-    padding:25px;
-    margin-bottom:20px;
-    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 7px;
+    font-size: 13px;
+    display: inline-block;
 }
 
-h2{
-    color:#9d6cff;
+nav a:hover {
+    text-decoration: underline;
 }
 
-button{
-    background:#b78cff;
-    color:white;
-    border:none;
-    border-radius:20px;
-    padding:10px 18px;
-    cursor:pointer;
-    margin:5px;
+main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
 }
 
-button:hover{
-    background:#9d6cff;
+.section {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    scroll-margin-top: 75px;
 }
 
-select{
-    padding:10px;
-    border-radius:10px;
-    width:100%;
-    max-width:400px;
+h2 {
+    color: #9d6cff;
 }
 
-#memberOutput,
-#songOutput,
-#quizOutput,
-#randomSongOutput{
-    margin-top:15px;
-    font-weight:bold;
+button {
+    background: #b78cff;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 18px;
+    cursor: pointer;
+    margin: 5px;
 }
 
-.member-list{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
-    gap:10px;
+button:hover {
+    background: #9d6cff;
 }
 
-.member{
-    background:#f2e8ff;
-    padding:15px;
-    border-radius:15px;
-    text-align:center;
+input, select, textarea {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #d4b8ff;
+    max-width: 100%;
 }
 
-footer{
-    text-align:center;
-    padding:25px;
-    color:#777;
+select {
+    width: 100%;
+    max-width: 400px;
 }
 
-/* Popup */
-
-#welcomePopup{
-    position:fixed;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    background:rgba(0,0,0,0.8);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    z-index:9999;
+input[type="date"],
+input[type="text"] {
+    width: 100%;
+    max-width: 400px;
 }
 
-.popup-box{
-    background:white;
-    color:#333;
-    padding:30px;
-    border-radius:20px;
-    text-align:center;
-    width:90%;
-    max-width:400px;
+.output {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #9561d5;
 }
 
-.popup-box h2{
-    margin-top:0;
+.member-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(120px,1fr));
+    gap: 10px;
 }
 
-/* Dark Mode */
-
-.dark-mode{
-    background:#121212;
-    color:white;
+.member {
+    background: #f2e8ff;
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
 }
 
-.dark-mode .section{
-    background:#1f1f1f;
-    color:white;
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 15px;
 }
 
-.dark-mode .member{
-    background:#2e2e2e;
+.gallery img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+    background: #eadbff;
 }
 
-.dark-mode header{
-    background:#7747c9;
+.gallery-item {
+    text-align: center;
 }
 
-.dark-mode footer{
-    color:#ccc;
+.member-page {
+    background: #f4eaff;
+    border-radius: 15px;
+    padding: 15px;
+    margin: 10px 0;
 }
 
-.dark-mode h2{
-    color:#cda8ff;
+.badge-item {
+    background: #f2e8ff;
+    border-radius: 15px;
+    padding: 12px;
+    margin: 8px;
+    display: inline-block;
 }
 
-/* Epilepsy Safe Mode */
+.locked {
+    opacity: 0.4;
+}
 
-.epilepsy-safe *{
-    animation:none !important;
-    transition:none !important;
-    scroll-behavior:auto !important;
+.news-item {
+    border-left: 5px solid #b78cff;
+    background: #f8f2ff;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 10px;
+}
+
+.progress {
+    background: #eee;
+    height: 15px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: #b78cff;
+    height: 100%;
+    width: 0%;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+
+/* Welcome popup */
+
+#welcomePopup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.popup-box {
+    background: white;
+    color: #333;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+}
+
+/* Themes */
+
+.dark-mode {
+    background: #121212;
+    color: white;
+}
+
+.dark-mode .section {
+    background: #1f1f1f;
+    color: white;
+}
+
+.dark-mode .member,
+.dark-mode .member-page,
+.dark-mode .badge-item,
+.dark-mode .news-item {
+    background: #2e2e2e;
+}
+
+.dark-mode header {
+    background: #7747c9;
+}
+
+.dark-mode nav {
+    background: #50317d;
+}
+
+.dark-mode footer {
+    color: #ccc;
+}
+
+.dark-mode h2 {
+    color: #cda8ff;
+}
+
+.dark-mode input,
+.dark-mode select {
+    background: #333;
+    color: white;
+}
+
+.pink-theme {
+    background: #fff0f6;
+}
+
+.pink-theme header,
+.pink-theme nav {
+    background: #ee91bd;
+}
+
+.pink-theme h2 {
+    color: #d95b98;
+}
+
+.blue-theme {
+    background: #eef5ff;
+}
+
+.blue-theme header,
+.blue-theme nav {
+    background: #82aee8;
+}
+
+.blue-theme h2 {
+    color: #5486ca;
+}
+
+.green-theme {
+    background: #effff3;
+}
+
+.green-theme header,
+.green-theme nav {
+    background: #78c99b;
+}
+
+.green-theme h2 {
+    color: #389b65;
+}
+
+/* Epilepsy-safe mode */
+
+.epilepsy-safe *,
+.epilepsy-safe *::before,
+.epilepsy-safe *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
 }
 
 </style>
@@ -167,14 +307,14 @@ footer{
 
 <body>
 
+<!-- WELCOME POPUP -->
+
 <div id="welcomePopup">
     <div class="popup-box">
 
-        <h2>Welcome!</h2>
+        <h2>Welcome, EYEKON! 💜</h2>
 
-        <p>
-            Choose how you'd like to view the site.
-        </p>
+        <p>Choose how you'd like to view the site.</p>
 
         <button onclick="enableDarkMode()">
             🌙 Dark Mode
@@ -194,12 +334,28 @@ footer{
 <header>
     <h1>KATSEYE</h1>
     <p>fan site by an eyekon :)</p>
+    <p>💜 six members. one group. endless talent. 💜</p>
 </header>
+
+<nav>
+    <a href="#members">Members</a>
+    <a href="#bias">Bias</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#games">Games</a>
+    <a href="#polls">Polls</a>
+    <a href="#birthdays">Birthdays</a>
+    <a href="#news">News</a>
+    <a href="#badges">Badges</a>
+    <a href="#secrets">Secrets</a>
+</nav>
 
 <main>
 
-<div class="section">
-    <h2>Members</h2>
+<!-- MEMBERS -->
+
+<div class="section" id="members">
+
+    <h2>💜 Meet the Members</h2>
 
     <div class="member-list">
         <div class="member">Sophia 💜</div>
@@ -209,55 +365,187 @@ footer{
         <div class="member">Megan 🩷</div>
         <div class="member">Yoonchae 💛</div>
     </div>
+
 </div>
 
-<div class="section">
-    <h2>Random Member</h2>
+<!-- MEMBER PAGES -->
 
-    <button onclick="pickMember()">
-        Pick One
-    </button>
+<div class="section" id="memberPages">
 
-    <div id="memberOutput"></div>
+    <h2>🎤 Member Pages</h2>
+
+    <p>Click a member to discover their page!</p>
+
+    <button onclick="showMember('Sophia','💜')">Sophia</button>
+    <button onclick="showMember('Manon','💙')">Manon</button>
+    <button onclick="showMember('Daniela','❤️')">Daniela</button>
+    <button onclick="showMember('Lara','💚')">Lara</button>
+    <button onclick="showMember('Megan','🩷')">Megan</button>
+    <button onclick="showMember('Yoonchae','💛')">Yoonchae</button>
+
+    <div id="memberPageOutput" class="output"></div>
+
 </div>
 
-<div class="section">
-    <h2>Favourite Song</h2>
+<!-- BIAS TRACKER -->
 
-    <select id="songSelect">
-        <option>UNLOVEU</option>
-        <option>HOOTIE FRUITTI</option>
-        <option>PINKY UP</option>
-        <option>ANIMAL</option>
-        <option>BEL AIR</option>
-        <option>THAT WAY</option>
-        <option>ICONIC BY MISTAKE</option>
-        <option>INTERNET GIRL</option>
-        <option>GABRIELA</option>
-        <option>GNARLY</option>
-        <option>GAMEBOY</option>
-        <option>MEAN GIRLS</option>
-        <option>M.I.A</option>
-        <option>MONSTER HIGH FRIGHT SONG</option>
-        <option>TOUCH</option>
-        <option>FLAME</option>
-        <option>DEBUT</option>
-        <option>MY WAY</option>
-        <option>IM PRETTY</option>
-        <option>TONIGHT I MIGHT</option>
+<div class="section" id="bias">
+
+    <h2>⭐ Bias Tracker</h2>
+
+    <p>Who is your current KATSEYE bias?</p>
+
+    <select id="biasSelect">
+        <option>Sophia</option>
+        <option>Manon</option>
+        <option>Daniela</option>
+        <option>Lara</option>
+        <option>Megan</option>
+        <option>Yoonchae</option>
     </select>
 
     <br><br>
 
-    <button onclick="chooseSong()">
-        Submit
-    </button>
+    <button onclick="saveBias()">Save My Bias</button>
 
-    <div id="songOutput"></div>
+    <div id="biasOutput" class="output"></div>
+
 </div>
 
+<!-- GALLERY -->
+
+<div class="section" id="gallery">
+
+    <h2>📸 KATSEYE Gallery</h2>
+
+    <p>Your collection of KATSEYE pictures!</p>
+
+    <div class="gallery">
+
+        <div class="gallery-item">
+            <img src="gallery1.jpg" alt="KATSEYE photo 1">
+            <p>Photo 1 💜</p>
+        </div>
+
+        <div class="gallery-item">
+            <img src="gallery2.jpg" alt="KATSEYE photo 2">
+            <p>Photo 2 💙</p>
+        </div>
+
+        <div class="gallery-item">
+            <img src="gallery3.jpg" alt="KATSEYE photo 3">
+            <p>Photo 3 ❤️</p>
+        </div>
+
+        <div class="gallery-item">
+            <img src="gallery4.jpg" alt="KATSEYE photo 4">
+            <p>Photo 4 💚</p>
+        </div>
+
+        <div class="gallery-item">
+            <img src="gallery5.jpg" alt="KATSEYE photo 5">
+            <p>Photo 5 🩷</p>
+        </div>
+
+        <div class="gallery-item">
+            <img src="gallery6.jpg" alt="KATSEYE photo 6">
+            <p>Photo 6 💛</p>
+        </div>
+
+    </div>
+
+    <p><small>Replace gallery1.jpg, gallery2.jpg, etc. with your own image files.</small></p>
+
+</div>
+
+<!-- ORIGINAL RANDOM MEMBER -->
+
+<div class="section" id="games">
+
+    <h2>🎲 Random Member</h2>
+
+    <button onclick="pickMember()">Pick One</button>
+
+    <div id="memberOutput" class="output"></div>
+
+</div>
+
+<!-- WHICH MEMBER ARE YOU -->
+
 <div class="section">
-    <h2>Quick Quiz</h2>
+
+    <h2>🎲 Which Member Are You?</h2>
+
+    <p>Choose the description that sounds most like you!</p>
+
+    <select id="personality">
+        <option value="Sophia">I am a natural leader!</option>
+        <option value="Manon">I am confident and independent!</option>
+        <option value="Daniela">I am energetic and passionate!</option>
+        <option value="Lara">I am creative and expressive!</option>
+        <option value="Megan">I am playful and adventurous!</option>
+        <option value="Yoonchae">I am sweet and determined!</option>
+    </select>
+
+    <br><br>
+
+    <button onclick="personalityQuiz()">Find Out!</button>
+
+    <div id="personalityOutput" class="output"></div>
+
+</div>
+
+<!-- FAVOURITE SONG -->
+
+<div class="section">
+
+    <h2>🎵 Favourite Song</h2>
+
+    <select id="songSelect"></select>
+
+    <br><br>
+
+    <button onclick="chooseSong()">Submit</button>
+
+    <div id="songOutput" class="output"></div>
+
+</div>
+
+<!-- RANDOM SONG -->
+
+<div class="section">
+
+    <h2>🎶 Random Song</h2>
+
+    <button onclick="randomSong()">Give Me A Song</button>
+
+    <div id="randomSongOutput" class="output"></div>
+
+</div>
+
+<!-- SONG LYRIC GUESSER -->
+
+<div class="section">
+
+    <h2>🎵 Song Lyric Guesser</h2>
+
+    <p>Guess the KATSEYE song from its clue!</p>
+
+    <p id="lyricQuestion"></p>
+
+    <div id="lyricOptions"></div>
+
+    <div id="lyricOutput" class="output"></div>
+
+    <button onclick="newLyricQuestion()">Next Question</button>
+
+</div>
+
+<!-- QUICK QUIZ -->
+
+<div class="section">
+
+    <h2>🧠 Quick Quiz</h2>
 
     <p>Which member is the youngest?</p>
 
@@ -266,26 +554,170 @@ footer{
     <button onclick="checkQuiz('correct')">Yoonchae</button>
     <button onclick="checkQuiz('wrong')">Manon</button>
 
-    <div id="quizOutput"></div>
+    <div id="quizOutput" class="output"></div>
+
 </div>
 
-<div class="section">
-    <h2>Random Song</h2>
+<!-- THEMES -->
 
-    <button onclick="randomSong()">
-        Give Me A Song
-    </button>
+<div class="section" id="themes">
 
-    <div id="randomSongOutput"></div>
+    <h2>🎨 Choose Your Theme</h2>
+
+    <p>Customise the website!</p>
+
+    <button onclick="changeTheme('default')">💜 Purple</button>
+    <button onclick="changeTheme('dark')">🌙 Dark</button>
+    <button onclick="changeTheme('pink')">🩷 Pink</button>
+    <button onclick="changeTheme('blue')">💙 Blue</button>
+    <button onclick="changeTheme('green')">💚 Green</button>
+
+</div>
+
+<!-- BIRTHDAY COUNTDOWN -->
+
+<div class="section" id="birthdays">
+
+    <h2>🎂 Birthday Countdown</h2>
+
+    <p>Choose a member to see their next birthday countdown!</p>
+
+    <select id="birthdayMember">
+        <option>Sophia</option>
+        <option>Manon</option>
+        <option>Daniela</option>
+        <option>Lara</option>
+        <option>Megan</option>
+        <option>Yoonchae</option>
+    </select>
+
+    <p>Enter their birthday (month and day):</p>
+
+    <input type="date" id="birthdayDate">
+
+    <br><br>
+
+    <button onclick="birthdayCountdown()">Calculate Countdown</button>
+
+    <div id="birthdayOutput" class="output"></div>
+
+    <p><small>Enter the birthday date yourself. The countdown will calculate the next occurrence.</small></p>
+
+</div>
+
+<!-- POLLS -->
+
+<div class="section" id="polls">
+
+    <h2>📊 EYEKON Polls</h2>
+
+    <p>Which KATSEYE song is your favourite?</p>
+
+    <div id="pollOptions"></div>
+
+    <button onclick="submitPoll()">Vote!</button>
+
+    <div id="pollOutput" class="output"></div>
+
+</div>
+
+<!-- BACKGROUND MUSIC -->
+
+<div class="section" id="music">
+
+    <h2>🎶 Background Music</h2>
+
+    <p>Listen while exploring the website!</p>
+
+    <audio id="backgroundMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+
+    <button onclick="playMusic()">▶ Play Music</button>
+    <button onclick="pauseMusic()">⏸ Pause Music</button>
+
+    <br><br>
+
+    <label for="volume">Volume:</label>
+    <input type="range" id="volume" min="0" max="1" step="0.1" value="0.3"
+    oninput="changeVolume(this.value)">
+
+    <p id="musicOutput" class="output"></p>
+
+    <small>Add your own original or properly licensed music file named music.mp3.</small>
+
+</div>
+
+<!-- NEWS -->
+
+<div class="section" id="news">
+
+    <h2>📰 KATSEYE News</h2>
+
+    <p>Latest updates and announcements!</p>
+
+    <div class="news-item">
+        <h3>💜 Welcome to the News Section!</h3>
+        <p>Check back for KATSEYE updates and announcements.</p>
+    </div>
+
+    <div class="news-item">
+        <h3>🎤 KATSEYE Updates</h3>
+        <p>Add your favourite group announcements here!</p>
+    </div>
+
+    <div class="news-item">
+        <h3>✨ EYEKON Community</h3>
+        <p>Stay connected with everything KATSEYE!</p>
+    </div>
+
+</div>
+
+<!-- BADGES -->
+
+<div class="section" id="badges">
+
+    <h2>🏅 EYEKON Badge System</h2>
+
+    <p>Complete activities to unlock badges!</p>
+
+    <div id="badgeCollection"></div>
+
+    <p id="badgeCount" class="output"></p>
+
+</div>
+
+<!-- SECRETS -->
+
+<div class="section" id="secrets">
+
+    <h2>🥚 Secrets & Easter Eggs</h2>
+
+    <p>There are hidden surprises around this website...</p>
+
+    <button onclick="secretOne()">Secret 1</button>
+
+    <button onclick="secretTwo()">Secret 2</button>
+
+    <button onclick="secretThree()">Secret 3</button>
+
+    <div id="secretOutput" class="output"></div>
+
+    <p><small>Hint: Keep exploring. You never know what you might find.</small></p>
+
 </div>
 
 </main>
 
 <footer>
-    KATSEYE Fan Site
+    <p>KATSEYE Fan Site 💜</p>
+    <p>Made with love by an EYEKON :)</p>
 </footer>
 
 <script>
+
+/* MEMBERS */
 
 const members = [
     "Sophia 💜",
@@ -295,6 +727,8 @@ const members = [
     "Megan 🩷",
     "Yoonchae 💛"
 ];
+
+/* SONGS */
 
 const songs = [
     "UNLOVEU",
@@ -319,60 +753,540 @@ const songs = [
     "TONIGHT I MIGHT"
 ];
 
-function enterSite(){
+/* BADGES */
+
+const badges = [
+    {id:"visitor", name:"First Visit", icon:"👋"},
+    {id:"bias", name:"Bias Revealed", icon:"⭐"},
+    {id:"song", name:"Music Lover", icon:"🎵"},
+    {id:"quiz", name:"Quiz Champion", icon:"🧠"},
+    {id:"gallery", name:"Gallery Explorer", icon:"📸"},
+    {id:"personality", name:"Personality Found", icon:"🎲"},
+    {id:"poll", name:"Voter", icon:"📊"},
+    {id:"secret", name:"Secret Finder", icon:"🥚"},
+    {id:"birthday", name:"Birthday Planner", icon:"🎂"},
+    {id:"music", name:"Music Player", icon:"🎧"}
+];
+
+let unlocked = JSON.parse(
+    localStorage.getItem("katseyeBadges") || '["visitor"]'
+);
+
+function unlockBadge(id) {
+
+    if (!unlocked.includes(id)) {
+        unlocked.push(id);
+
+        localStorage.setItem(
+            "katseyeBadges",
+            JSON.stringify(unlocked)
+        );
+
+        showBadges();
+    }
+
+}
+
+function showBadges() {
+
+    const container = document.getElementById("badgeCollection");
+
+    container.innerHTML = "";
+
+    badges.forEach(badge => {
+
+        const isUnlocked = unlocked.includes(badge.id);
+
+        container.innerHTML += `
+            <div class="badge-item ${isUnlocked ? "" : "locked"}">
+                ${badge.icon} ${badge.name}
+                ${isUnlocked ? "✓" : "🔒"}
+            </div>
+        `;
+
+    });
+
+    document.getElementById("badgeCount").innerHTML =
+        "Unlocked: " + unlocked.length + "/" + badges.length;
+
+}
+
+/* WELCOME */
+
+function enterSite() {
     document.getElementById("welcomePopup").style.display = "none";
 }
 
-function enableDarkMode(){
-    document.body.classList.add("dark-mode");
-    document.getElementById("welcomePopup").style.display = "none";
+function enableDarkMode() {
+    changeTheme("dark");
+    enterSite();
 }
 
-function enableEpilepsyMode(){
+function enableEpilepsyMode() {
     document.body.classList.add("epilepsy-safe");
-    document.getElementById("welcomePopup").style.display = "none";
+    enterSite();
 }
 
-function pickMember(){
-    const member =
-    members[Math.floor(Math.random() * members.length)];
+/* RANDOM MEMBER */
 
-    document.getElementById("memberOutput").innerHTML =
-    member;
+function pickMember() {
+
+    const member = members[
+        Math.floor(Math.random() * members.length)
+    ];
+
+    document.getElementById("memberOutput").innerHTML = member;
+
 }
 
-function chooseSong(){
-    const song =
-    document.getElementById("songSelect").value;
+/* MEMBER PAGES */
+
+const memberDescriptions = {
+    Sophia: "The leader of KATSEYE! 💜",
+    Manon: "A member with her own unique charm! 💙",
+    Daniela: "A talented and energetic performer! ❤️",
+    Lara: "Creative, expressive and amazing! 💚",
+    Megan: "A playful and talented performer! 🩷",
+    Yoonchae: "The youngest member of KATSEYE! 💛"
+};
+
+function showMember(name, emoji) {
+
+    document.getElementById("memberPageOutput").innerHTML =
+        `<div class="member-page">
+            <h3>${emoji} ${name}</h3>
+            <p>${memberDescriptions[name]}</p>
+            <p>Welcome to ${name}'s member page!</p>
+        </div>`;
+
+}
+
+/* BIAS TRACKER */
+
+function saveBias() {
+
+    const bias = document.getElementById("biasSelect").value;
+
+    localStorage.setItem("katseyeBias", bias);
+
+    document.getElementById("biasOutput").innerHTML =
+        "Your current bias is " + bias + "! 💜";
+
+    unlockBadge("bias");
+
+}
+
+const savedBias = localStorage.getItem("katseyeBias");
+
+if (savedBias) {
+    document.getElementById("biasSelect").value = savedBias;
+    document.getElementById("biasOutput").innerHTML =
+        "Your saved bias: " + savedBias + " 💜";
+}
+
+/* WHICH MEMBER ARE YOU */
+
+function personalityQuiz() {
+
+    const result = document.getElementById("personality").value;
+
+    document.getElementById("personalityOutput").innerHTML =
+        "You got " + result + "! 💜";
+
+    unlockBadge("personality");
+
+}
+
+/* SONG SELECT */
+
+const songSelect = document.getElementById("songSelect");
+
+songs.forEach(song => {
+
+    const option = document.createElement("option");
+
+    option.textContent = song;
+
+    songSelect.appendChild(option);
+
+});
+
+function chooseSong() {
+
+    const song = songSelect.value;
 
     document.getElementById("songOutput").innerHTML =
-    "Good choice: " + song;
+        "Good choice: " + song + "! 🎶";
+
+    unlockBadge("song");
+
 }
 
-function checkQuiz(answer){
+function randomSong() {
 
-    if(answer === "correct"){
-        document.getElementById("quizOutput").innerHTML =
-        "✅ Correct!";
+    const song = songs[
+        Math.floor(Math.random() * songs.length)
+    ];
+
+    document.getElementById("randomSongOutput").innerHTML = song;
+
+}
+
+/* SONG CLUE GUESSER */
+
+const lyricQuestions = [
+    {
+        question: "Which song is associated with the Monster High soundtrack?",
+        answer: "MONSTER HIGH FRIGHT SONG",
+        options: ["TOUCH", "MONSTER HIGH FRIGHT SONG", "GNARLY"]
+    },
+    {
+        question: "Which song has a title that suggests a video game?",
+        answer: "GAMEBOY",
+        options: ["GAMEBOY", "GABRIELA", "MY WAY"]
+    },
+    {
+        question: "Which song has a title about being a popular online personality?",
+        answer: "INTERNET GIRL",
+        options: ["ANIMAL", "INTERNET GIRL", "FLAME"]
+    },
+    {
+        question: "Which song is named after a person's first name?",
+        answer: "GABRIELA",
+        options: ["GABRIELA", "PINKY UP", "M.I.A"]
+    },
+    {
+        question: "Which song has a title suggesting something fierce or wild?",
+        answer: "ANIMAL",
+        options: ["THAT WAY", "ANIMAL", "DEBUT"]
+    },
+    {
+        question: "Which song has a title that means something is missing?",
+        answer: "M.I.A",
+        options: ["M.I.A", "BEL AIR", "UNLOVEU"]
     }
-    else{
+];
+
+let currentLyricQuestion = null;
+
+function newLyricQuestion() {
+
+    currentLyricQuestion = lyricQuestions[
+        Math.floor(Math.random() * lyricQuestions.length)
+    ];
+
+    document.getElementById("lyricQuestion").innerHTML =
+        currentLyricQuestion.question;
+
+    document.getElementById("lyricOutput").innerHTML = "";
+
+    const container = document.getElementById("lyricOptions");
+
+    container.innerHTML = "";
+
+    currentLyricQuestion.options.forEach(option => {
+
+        const button = document.createElement("button");
+
+        button.textContent = option;
+
+        button.onclick = () => {
+
+            if (option === currentLyricQuestion.answer) {
+
+                document.getElementById("lyricOutput").innerHTML =
+                    "✅ Correct! You're a real EYEKON!";
+
+                unlockBadge("song");
+
+            } else {
+
+                document.getElementById("lyricOutput").innerHTML =
+                    "❌ Not quite! Try the next clue.";
+
+            }
+
+        };
+
+        container.appendChild(button);
+
+    });
+
+}
+
+/* QUICK QUIZ */
+
+function checkQuiz(answer) {
+
+    if (answer === "correct") {
+
         document.getElementById("quizOutput").innerHTML =
-        "❌ Nope!";
+            "✅ Correct! Yoonchae is the youngest!";
+
+        unlockBadge("quiz");
+
+    } else {
+
+        document.getElementById("quizOutput").innerHTML =
+            "❌ Nope! Try again!";
+
     }
 
 }
 
-function randomSong(){
+/* THEMES */
 
-    const song =
-    songs[Math.floor(Math.random() * songs.length)];
+function changeTheme(theme) {
 
-    document.getElementById("randomSongOutput").innerHTML =
-    song;
+    document.body.classList.remove(
+        "dark-mode",
+        "pink-theme",
+        "blue-theme",
+        "green-theme"
+    );
+
+    if (theme === "dark") {
+        document.body.classList.add("dark-mode");
+    }
+
+    if (theme === "pink") {
+        document.body.classList.add("pink-theme");
+    }
+
+    if (theme === "blue") {
+        document.body.classList.add("blue-theme");
+    }
+
+    if (theme === "green") {
+        document.body.classList.add("green-theme");
+    }
+
+    localStorage.setItem("katseyeTheme", theme);
 
 }
+
+const savedTheme = localStorage.getItem("katseyeTheme");
+
+if (savedTheme) {
+    changeTheme(savedTheme);
+}
+
+/* BIRTHDAY COUNTDOWN */
+
+function birthdayCountdown() {
+
+    const member = document.getElementById("birthdayMember").value;
+
+    const dateValue = document.getElementById("birthdayDate").value;
+
+    if (!dateValue) {
+
+        document.getElementById("birthdayOutput").innerHTML =
+            "Please enter a birthday first!";
+
+        return;
+
+    }
+
+    const parts = dateValue.split("-");
+
+    const month = Number(parts[1]) - 1;
+    const day = Number(parts[2]);
+
+    const today = new Date();
+
+    let nextBirthday = new Date(
+        today.getFullYear(),
+        month,
+        day
+    );
+
+    if (nextBirthday < new Date(
+        today.getFullYear(),
+        today.getMonth(),
+        today.getDate()
+    )) {
+
+        nextBirthday = new Date(
+            today.getFullYear() + 1,
+            month,
+            day
+        );
+
+    }
+
+    const difference = Math.ceil(
+        (nextBirthday - new Date(
+            today.getFullYear(),
+            today.getMonth(),
+            today.getDate()
+        )) / (1000 * 60 * 60 * 24)
+    );
+
+    document.getElementById("birthdayOutput").innerHTML =
+        "🎂 " + difference + " days until " + member + "'s birthday!";
+
+    unlockBadge("birthday");
+
+}
+
+/* POLLS */
+
+const pollChoices = [
+    "TOUCH",
+    "GNARLY",
+    "GABRIELA",
+    "GAMEBOY",
+    "DEBUT",
+    "INTERNET GIRL"
+];
+
+let pollVotes = JSON.parse(
+    localStorage.getItem("katseyePollVotes") || "{}"
+);
+
+function displayPoll() {
+
+    const container = document.getElementById("pollOptions");
+
+    container.innerHTML = "";
+
+    pollChoices.forEach(song => {
+
+        container.innerHTML += `
+            <label style="display:block;padding:8px;">
+                <input type="radio" name="poll" value="${song}">
+                ${song}
+            </label>
+        `;
+
+    });
+
+}
+
+function submitPoll() {
+
+    const selected = document.querySelector(
+        'input[name="poll"]:checked'
+    );
+
+    if (!selected) {
+
+        document.getElementById("pollOutput").innerHTML =
+            "Choose a song first!";
+
+        return;
+
+    }
+
+    pollVotes[selected.value] =
+        (pollVotes[selected.value] || 0) + 1;
+
+    localStorage.setItem(
+        "katseyePollVotes",
+        JSON.stringify(pollVotes)
+    );
+
+    unlockBadge("poll");
+
+    let results = "<h3>Poll Results</h3>";
+
+    pollChoices.forEach(song => {
+
+        const votes = pollVotes[song] || 0;
+
+        results += `
+            <p>${song}: ${votes} vote(s)</p>
+        `;
+
+    });
+
+    document.getElementById("pollOutput").innerHTML = results;
+
+}
+
+/* MUSIC PLAYER */
+
+const music = document.getElementById("backgroundMusic");
+
+music.volume = 0.3;
+
+function playMusic() {
+
+    music.play().then(() => {
+
+        document.getElementById("musicOutput").innerHTML =
+            "🎶 Music playing!";
+
+        unlockBadge("music");
+
+    }).catch(() => {
+
+        document.getElementById("musicOutput").innerHTML =
+            "Add a valid music.mp3 file to your website folder first.";
+
+    });
+
+}
+
+function pauseMusic() {
+
+    music.pause();
+
+    document.getElementById("musicOutput").innerHTML =
+        "Music paused.";
+
+}
+
+function changeVolume(value) {
+
+    music.volume = Number(value);
+
+}
+
+/* SECRETS */
+
+function secretOne() {
+
+    document.getElementById("secretOutput").innerHTML =
+        "🥚 SECRET FOUND! You discovered the first secret!";
+
+    unlockBadge("secret");
+
+}
+
+function secretTwo() {
+
+    document.getElementById("secretOutput").innerHTML =
+        "💜 A true EYEKON knows that six voices make one group.";
+
+    unlockBadge("secret");
+
+}
+
+function secretThree() {
+
+    document.getElementById("secretOutput").innerHTML =
+        "✨ YOU FOUND THE FINAL SECRET! Welcome to the EYEKON club!";
+
+    unlockBadge("secret");
+
+}
+
+/* GALLERY BADGE */
+
+document.getElementById("gallery").addEventListener("click", function() {
+    unlockBadge("gallery");
+});
+
+/* STARTUP */
+
+displayPoll();
+showBadges();
+newLyricQuestion();
 
 </script>
 
 </body>
 </html>
+
