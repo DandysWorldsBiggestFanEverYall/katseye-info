@@ -140,6 +140,73 @@ input{
  background:#eadbff;
 }
 
+.member-profile{
+ margin-top:22px;
+ padding:22px;
+ border-radius:18px;
+ background:var(--accent);
+ color:var(--text);
+ line-height:1.7;
+ text-align:left;
+}
+
+.member-profile h3{
+ margin-top:0;
+ font-size:25px;
+ color:var(--primary);
+}
+
+.member-profile h4{
+ margin:18px 0 6px;
+ color:var(--primary);
+}
+
+.member-profile p{margin:7px 0}
+.member-profile ul{padding-left:22px;margin-top:6px}
+
+.profile-facts{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:10px;
+ margin:15px 0;
+}
+
+.profile-fact{
+ background:var(--card);
+ padding:12px;
+ border-radius:12px;
+}
+
+.profile-fact strong{
+ display:block;
+ color:var(--primary);
+ margin-bottom:3px;
+}
+
+.member-profile .profile-note{
+ font-size:13px;
+ opacity:.85;
+}
+
+.video-wrap{
+ position:relative;
+ width:100%;
+ padding-bottom:56.25%;
+ height:0;
+ overflow:hidden;
+ border-radius:15px;
+ margin:15px 0;
+}
+
+.video-wrap iframe{
+ position:absolute;
+ top:0;
+ left:0;
+ width:100%;
+ height:100%;
+ border:0;
+}
+
 .gallery{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
@@ -531,21 +598,19 @@ body.epilepsy-safe *::after{
 <div class="section">
  <h2>🎶 Background Music</h2>
  <p>Play or pause the website's background music.</p>
+ <p>Watch KATSEYE's official TOUCH music video right here!</p>
 
- 
-<p>Watch KATSEYE's official TOUCH music video! 💜</p>
-
-<div style="position:relative;width:100%;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:15px;">
+ <div class="video-wrap">
   <iframe
-    src="https://www.youtube-nocookie.com/embed/l9CZykYZkOQ"
-    title="KATSEYE - TOUCH Official Music Video"
-    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allowfullscreen>
+   src="https://www.youtube-nocookie.com/embed/l9CZykYZkOQ"
+   title="KATSEYE - TOUCH Official Music Video"
+   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+   referrerpolicy="strict-origin-when-cross-origin"
+   allowfullscreen>
   </iframe>
-</div>
+ </div>
 
+ <p><a href="https://katseye.lnk.to/Touch" target="_blank" rel="noopener">🎧 Open official TOUCH listening options</a></p>
 
  <audio id="backgroundMusic" loop>
   <source src="music.mp3" type="audio/mpeg">
@@ -583,18 +648,87 @@ body.epilepsy-safe *::after{
 // MEMBERS
 
 const members=[
- {name:"Sophia",heart:"💜",image:"sophia photo..jpg",
- info:"Sophia is one of the six members of KATSEYE."},
- {name:"Manon",heart:"💙",image:"manon photo..jpg",
- info:"Manon is one of the six members of KATSEYE."},
- {name:"Daniela",heart:"❤️",image:"daniela photo..jpg",
- info:"Daniela is one of the six members of KATSEYE."},
- {name:"Lara",heart:"💚",image:"lara photo..jpeg",
- info:"Lara is one of the six members of KATSEYE."},
- {name:"Megan",heart:"🩷",image:"megan photo..webp",
- info:"Megan is one of the six members of KATSEYE."},
- {name:"Yoonchae",heart:"💛",image:"yoonchae photo..webp",
- info:"Yoonchae is one of the six members of KATSEYE."}
+ {
+  name:"Sophia",heart:"💜",image:"sophia photo..jpg",
+  birthday:"31 December 2002",age:"23",nationality:"Filipino-American",
+  languages:"English and Tagalog",
+  strengths:"Group leadership, vocals and stage performance",
+  biography:"Sophia grew up in Manila, Philippines, and developed a love of singing from a very young age. She began singing when she was around three years old and continued pursuing music as she grew up. She later joined The Debut: Dream Academy and became one of the six members selected to form KATSEYE.",
+  interests:"Singing, music and spending time with the people close to her. Her Dream Academy profile also mentioned her interest in architectural design videos and Disney movie soundtracks.",
+  personality:"Her Dream Academy profile listed her MBTI as ENFP. She is often recognised in the group for her confident, encouraging leadership.",
+  achievements:[
+   "Ranked first in The Debut: Dream Academy.",
+   "Selected as one of KATSEYE's six founding members in 2023.",
+   "Became KATSEYE's leader."
+  ]
+ },
+ {
+  name:"Manon",heart:"💙",image:"manon photo..jpg",
+  birthday:"26 June 2002",age:"24",nationality:"Swiss",
+  languages:"English and Swiss German; she has also discussed her multilingual background.",
+  strengths:"Vocals, songwriting and stage performance",
+  biography:"Manon grew up in Switzerland. Her mother is Swiss-Italian and her father is Ghanaian. She developed an interest in music and songwriting while growing up, and pursued her goal of becoming a performer through The Debut: Dream Academy.",
+  interests:"Songwriting, photography and music.",
+  personality:"Her Dream Academy profile listed her MBTI as ENFJ. She is often recognised for her calm and confident presence.",
+  achievements:[
+   "Selected as one of the six members of KATSEYE through The Debut: Dream Academy.",
+   "Debuted with KATSEYE in 2024."
+  ]
+ },
+ {
+  name:"Daniela",heart:"❤️",image:"daniela photo..jpg",
+  birthday:"1 July 2004",age:"22",nationality:"American",
+  languages:"English and Spanish",
+  strengths:"Dance, vocals, choreography and stage performance",
+  biography:"Daniela is from Atlanta, Georgia. She began dancing at around four years old and trained in ballroom dance, following the example of her mother, who was also a ballroom dancer. Before joining KATSEYE, she appeared on television talent competitions.",
+  interests:"Dance styles including salsa and cha-cha, singing and playing the ukulele.",
+  personality:"Her Dream Academy profile listed her MBTI as ENFJ-A. She is known for expressive and energetic performances.",
+  achievements:[
+   "Appeared on America's Got Talent.",
+   "Competed on So You Think You Can Dance: The Next Generation.",
+   "Selected as one of KATSEYE's six members in 2023."
+  ]
+ },
+ {
+  name:"Lara",heart:"💚",image:"lara photo..jpeg",
+  birthday:"3 November 2005",age:"21",nationality:"American",
+  languages:"English; she has also spoken about her Tamil heritage.",
+  strengths:"Vocals, music creation and studio performance",
+  biography:"Lara is a first-generation Indian-American performer from the United States. She developed an interest in music from a young age and has spoken about wanting to inspire other young Indian girls through representation in the music industry.",
+  interests:"Music production, DJing, fashion and creative projects. She has shared ideas about creating her own clothing and bindi line.",
+  personality:"Her Dream Academy profile listed her MBTI as ESTP-A. She is often recognised for her outgoing and creative energy.",
+  achievements:[
+   "Featured in a campaign for Michelle Obama's Global Girls Alliance.",
+   "Selected as one of KATSEYE's six members through The Debut: Dream Academy."
+  ]
+ },
+ {
+  name:"Megan",heart:"🩷",image:"megan photo..webp",
+  birthday:"10 February 2006",age:"20",nationality:"American",
+  languages:"English; she has also mentioned learning Cantonese and Mandarin.",
+  strengths:"Dance, vocals and stage performance",
+  biography:"Megan is from Honolulu, Hawaii. She began dancing at around four years old and explored modelling and acting while growing up. Her early dance experience includes styles connected to Hawaiian and Polynesian culture.",
+  interests:"Dance, hula, Tahitian dance, modelling, acting and playing the ukulele.",
+  personality:"Her Dream Academy profile listed her MBTI as ISTP. She is often recognised for her playful energy and performance skills.",
+  achievements:[
+   "Worked as a model.",
+   "Participated in a fashion show in Paris before joining KATSEYE.",
+   "Selected as one of KATSEYE's six members in 2023."
+  ]
+ },
+ {
+  name:"Yoonchae",heart:"💛",image:"yoonchae photo..webp",
+  birthday:"6 December 2007",age:"19",nationality:"South Korean",
+  languages:"Korean and English",
+  strengths:"Vocals, dance and stage performance",
+  biography:"Yoonchae is from South Korea and is KATSEYE's youngest member, often called the maknae. She joined The Debut: Dream Academy with a passion for performing and a dream of sharing her talent with audiences around the world.",
+  interests:"Listening to music and drawing pictures inspired by songs.",
+  personality:"Her Dream Academy profile listed her MBTI as ESTP. She is often recognised for her youthful energy and determination.",
+  achievements:[
+   "Selected as one of the six members of KATSEYE in The Debut: Dream Academy finale.",
+   "Became KATSEYE's youngest member."
+  ]
+ }
 ];
 
 const songs=[
@@ -638,8 +772,42 @@ function createMembers(){
 
 function showMember(name){
  const member=members.find(m=>m.name===name);
- document.getElementById("memberInfo").innerHTML=
- "<h3>"+member.name+" "+member.heart+"</h3>"+member.info;
+ if(!member)return;
+
+ const achievements=member.achievements
+  .map(item=>"<li>"+item+"</li>").join("");
+
+ document.getElementById("memberInfo").innerHTML=`
+  <div class="member-profile">
+   <h3>${member.name} ${member.heart}</h3>
+
+   <div class="profile-facts">
+    <div class="profile-fact"><strong>🎂 Birthday</strong>${member.birthday}</div>
+    <div class="profile-fact"><strong>🎉 Age</strong>${member.age} (as of 9 December 2026)</div>
+    <div class="profile-fact"><strong>🌍 Nationality</strong>${member.nationality}</div>
+    <div class="profile-fact"><strong>🗣️ Languages</strong>${member.languages}</div>
+    <div class="profile-fact"><strong>🎤 Performance strengths</strong>${member.strengths}</div>
+   </div>
+
+   <h4>🌟 Biography</h4>
+   <p>${member.biography}</p>
+
+   <h4>🎨 Fun facts and interests</h4>
+   <p>${member.interests}</p>
+
+   <h4>💜 Personality</h4>
+   <p>${member.personality}</p>
+
+   <h4>🏆 Achievements and milestones</h4>
+   <ul>${achievements}</ul>
+
+   <p class="profile-note">Note: KATSEYE has not announced a complete official position list for every member. Performance strengths are descriptive, not official position titles. Ages are calculated as of 9 December 2026.</p>
+
+   <button type="button" onclick="document.getElementById('memberInfo').innerHTML=''">✖ Close Profile</button>
+  </div>
+ `;
+
+ document.getElementById("memberInfo").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
 function pickMember(){
@@ -816,7 +984,7 @@ function setTheme(theme){
 // BIRTHDAYS
 
 const birthdays={
- Sophia:"08-31",
+ Sophia:"12-31",
  Manon:"06-26",
  Daniela:"07-01",
  Lara:"11-03",
@@ -963,3 +1131,4 @@ createPoll();
 </script>
 </body>
 </html>
+
